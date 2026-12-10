@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+  <path d="m44,8h-2v-4h-4v4h-20v-4h-4v4H4v36c0,4.4183,3.5817,8,8,8h32c4.4183,0,8-3.5817,8-8v-28c0-4.4183-3.5817-8-8-8ZM8,12h40v4H8v-4Zm40,36H8v-28h40v28Zm-22-20h-4v-4h4v4Zm8,0h-4v-4h4v4Zm8,0h-4v-4h4v4Zm-24,8h-4v-4h4v4Zm8,0h-4v-4h4v4Zm8,0h-4v-4h4v4Zm8,0h-4v-4h4v4Zm-28,8v-4h4v4h-4Zm12,0h-4v-4h4v4Zm8,0h-4v-4h4v4Z" stroke-width="0"/>
+</svg>

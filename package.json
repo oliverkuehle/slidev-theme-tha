@@ -1,0 +1,17 @@
+{
+  "name": "slidev-theme-tha-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export"
+  },
+  "dependencies": {
+    "@iconify-json/carbon": "1.2.30",
+    "@slidev/cli": "52.20.1"
+  },
+  "devDependencies": {
+    "playwright-chromium": "1.65.0"
+  }
+}

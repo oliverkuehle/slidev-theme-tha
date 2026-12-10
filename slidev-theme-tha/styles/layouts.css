@@ -1,0 +1,415 @@
+/*
+ * THA theme styles. The canvas is 960 x 540 px (set in package.json), which is the
+ * PowerPoint master's 960 x 540 pt, so 1 px here = 1 pt in the master and all
+ * positions and font sizes below are taken 1:1 from THA_Master.pptx.
+ */
+
+:root {
+  /* Official screen colour (THA_Farben_Screen.ase) */
+  --tha-red: #ff0350; /* THA Himbeerrot */
+  /* Secondary colours from the PowerPoint master's colour scheme */
+  --tha-black: #000000;
+  --tha-white: #ffffff;
+  --tha-gray-light: #f2f2f2;
+  --tha-gray-medium: #cccccc;
+  --tha-gray: #808080;
+  --tha-gray-dark: #585858;
+  --tha-yellow: #ffc700;
+  --tha-green: #00c341;
+  --tha-tint-40: #ffcace; /* red tints used by the master's table style */
+  --tha-tint-20: #ffe6e8;
+
+  --tha-margin: 41px; /* left/right margin of all text */
+
+  --slidev-theme-primary: var(--tha-red);
+  --slidev-code-background: var(--tha-gray-light);
+  --slidev-code-foreground: var(--tha-black);
+  --slidev-code-radius: 0;
+  --slidev-code-font-size: 12px;
+  --slidev-code-line-height: 18px;
+  --slidev-code-padding: 10px 12px;
+  --slidev-code-margin: 6px 0 20px; /* Slidev applies this with !important */
+}
+
+/* ---------- shared base ---------- */
+
+.slidev-layout.tha-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-family: 'TWK Everett', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--tha-black);
+  background: var(--tha-white);
+  overflow: hidden;
+}
+
+.slidev-layout.tha-slide h1,
+.slidev-layout.tha-slide h2,
+.slidev-layout.tha-slide h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.slidev-layout.tha-slide p {
+  margin: 0 0 14px;
+  line-height: 1.2;
+}
+
+.slidev-layout.tha-slide h1 + p {
+  margin-top: 0;
+  opacity: 1;
+}
+
+.slidev-layout.tha-slide strong,
+.slidev-layout.tha-slide b {
+  font-weight: 700;
+}
+
+.slidev-layout.tha-slide a {
+  color: var(--tha-red);
+  border-bottom: 1px solid currentColor;
+}
+
+/* Bullet lists: the master's red arrow (↗) bullet, 20 pt indent per level */
+.slidev-layout.tha-slide ul {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.slidev-layout.tha-slide li {
+  position: relative;
+  margin: 0 0 10px;
+  padding: 0 0 0 20px;
+  line-height: 1.2;
+}
+
+.slidev-layout.tha-slide ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 0.62em;
+  height: 0.62em;
+  background: var(--tha-red);
+  mask: url('../assets/bullet-arrow.svg') center / contain no-repeat;
+}
+
+.slidev-layout.tha-slide li > ul {
+  margin: 10px 0 0;
+}
+
+.slidev-layout.tha-slide ol {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.slidev-layout.tha-slide ol > li {
+  padding-left: 0;
+}
+
+.slidev-layout.tha-slide ol > li::marker {
+  color: var(--tha-red);
+  font-weight: 700;
+}
+
+/* Tables: the master's "Tabelle" style (red header, red-tinted bands) */
+.slidev-layout.tha-slide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
+.slidev-layout.tha-slide tr {
+  border: 0;
+}
+
+.slidev-layout.tha-slide th,
+.slidev-layout.tha-slide td {
+  padding: 5px 8px;
+  text-align: left;
+  border: 1px solid var(--tha-white);
+}
+
+.slidev-layout.tha-slide th {
+  background: var(--tha-red);
+  color: var(--tha-white);
+  font-weight: 700;
+}
+
+.slidev-layout.tha-slide tbody tr:nth-child(odd) td {
+  background: var(--tha-tint-40);
+}
+
+.slidev-layout.tha-slide tbody tr:nth-child(even) td {
+  background: var(--tha-tint-20);
+}
+
+/* Quotes and code */
+.slidev-layout.tha-slide blockquote {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--tha-red);
+  border-radius: 0;
+  background: var(--tha-tint-20);
+  color: var(--tha-black);
+  font-size: 14px;
+}
+
+.slidev-layout.tha-slide :not(pre) > code {
+  font-size: 0.9em;
+  padding: 0.05em 0.3em;
+  background: var(--tha-gray-light);
+}
+
+/* ---------- content slides: default, two-cols ---------- */
+
+.tha-content > .tha-body {
+  position: absolute;
+  top: 50px;
+  left: var(--tha-margin);
+  right: var(--tha-margin);
+  bottom: 70px;
+}
+
+/* Headline: 24 pt, bold, all caps, red */
+.slidev-layout.tha-content h1 {
+  font-size: 24px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--tha-red);
+}
+
+/* Sub-headline: 19 pt, bold, black */
+.slidev-layout.tha-content h2 {
+  margin-top: 19px;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.slidev-layout.tha-content h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--tha-red);
+}
+
+/* space between the headlines and the body text */
+.slidev-layout.tha-content :is(h1, h2) + :not(h1, h2, h3) {
+  margin-top: 40px;
+}
+
+.slidev-layout.tha-content :is(h2) + :not(h1, h2, h3) {
+  margin-top: 32px;
+}
+
+.slidev-layout.tha-content .tha-header :is(h1, h2):last-child {
+  margin-bottom: 42px;
+}
+
+.tha-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 29.5px;
+}
+
+/* Footer: wordmark, footer text, date | page */
+.tha-footer {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 80px;
+  color: var(--tha-red);
+}
+
+.tha-footer-logo {
+  position: absolute;
+  left: 40.5px;
+  top: 30.5px; /* same bottom edge as before */
+  height: 22px;
+}
+
+.tha-footer-text,
+.tha-footer-page {
+  position: absolute;
+  top: 42.5px;
+  font-size: 8.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.tha-footer-text {
+  left: 165px;
+}
+
+.tha-footer-page {
+  right: 40.5px;
+}
+
+.tha-footer-sep {
+  margin: 0 15px;
+}
+
+/* default layout with `strip: true`: the closed keyvisual frame around the content */
+.tha-framed {
+  color: var(--tha-black);
+}
+
+.tha-framed > .tha-strip {
+  color: var(--tha-red);
+}
+
+.tha-framed > .tha-body {
+  top: 120px;
+  left: 140px;
+  right: 140px;
+  bottom: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slidev-layout.tha-framed h1 {
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+/* ---------- title slides: cover, section, end ---------- */
+
+.tha-title.tha-on-red {
+  background: var(--tha-red);
+  color: var(--tha-white);
+}
+
+.tha-title.tha-on-white {
+  background: var(--tha-white);
+  color: var(--tha-black);
+}
+
+.tha-title .tha-strip,
+.tha-title .tha-title-logo,
+.tha-title.tha-on-white h1 {
+  color: var(--tha-red);
+}
+
+.tha-title.tha-on-red .tha-strip,
+.tha-title.tha-on-red .tha-title-logo,
+.tha-title.tha-on-red h1 {
+  color: var(--tha-white);
+}
+
+.tha-title-logo {
+  position: absolute;
+  left: 40px;
+  top: 25.5px;
+  height: 32px;
+}
+
+.tha-title-logo.tha-wordmark {
+  height: 29.5px;
+}
+
+.tha-title-main {
+  position: absolute;
+  left: var(--tha-margin);
+  top: 147.5px;
+  width: 749px;
+}
+
+/* Title: 42 pt, bold, all caps; the box is bottom-aligned like the master's placeholder */
+.slidev-layout.tha-title h1 {
+  display: table-cell;
+  vertical-align: bottom;
+  width: 749px;
+  height: 174.5px;
+  font-size: 42px;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+/* Sub-title: 19 pt, bold */
+.slidev-layout.tha-title .tha-title-main p {
+  margin: 13.5px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* Meta line (author, place, date): 8.5 pt, bold, all caps */
+.tha-title-meta {
+  position: absolute;
+  left: var(--tha-margin);
+  top: 482.5px;
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.44;
+  text-transform: uppercase;
+}
+
+.slidev-layout.tha-title .tha-title-meta p {
+  margin: 0;
+  line-height: 1.44;
+}
+
+/* End slide: 48 pt slogan, a bit lower, like "THA Schlussfolie Band Slogan" */
+.tha-end .tha-title-main {
+  top: 183px;
+  width: 720px;
+}
+
+.slidev-layout.tha-end h1 {
+  width: 720px;
+  font-size: 48px;
+  line-height: 1.05;
+}
+
+/* Part indicator (frontmatter `part:`), full width at the top. The red marker
+   of the current part morphs to the next part on slide change (ThaParts.vue). */
+.tha-parts {
+  position: absolute;
+  top: 12px;
+  left: var(--tha-margin);
+  right: var(--tha-margin);
+  display: flex;
+  gap: 6px;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tha-gray);
+}
+.tha-parts span {
+  position: relative;
+  flex: 1;
+  padding-bottom: 3px;
+  border-bottom: 2px solid #e0e0e0;
+}
+.tha-parts .active {
+  color: var(--tha-black);
+  font-weight: 700;
+}
+.tha-parts-marker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--tha-red);
+  view-transition-name: tha-parts-marker;
+}
+::view-transition-group(tha-parts-marker) {
+  animation-duration: 0.6s;
+  animation-timing-function: ease-in-out;
+}
+/* The marker's own fade (e.g. onto a section slide without parts) stays short;
+   only its movement takes the 0.6s above. */
+::view-transition-old(tha-parts-marker),
+::view-transition-new(tha-parts-marker) {
+  animation-duration: 0.15s;
+}
+
+/* Nicer line breaks: balanced headlines, no single-word last lines in text */
+.slidev-layout.tha-slide :is(h1, h2, h3) { text-wrap: balance; }
+.slidev-layout.tha-slide :is(p, li, td, div) { text-wrap: pretty; }

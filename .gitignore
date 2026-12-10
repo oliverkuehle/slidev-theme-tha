@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# THA brand material from the THA Figma brand portal – not redistributable
+reference/
+slidev-theme-tha/assets/fonts/

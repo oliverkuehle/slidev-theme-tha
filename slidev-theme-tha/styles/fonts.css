@@ -1,0 +1,7 @@
+/* TWK Everett, the THA house font (licensed, see README). */
+@font-face { font-family: 'TWK Everett'; font-weight: 300; font-style: normal; font-display: block; src: url('../assets/fonts/TWKEverett-Light-web.woff2') format('woff2'); }
+@font-face { font-family: 'TWK Everett'; font-weight: 400; font-style: normal; font-display: block; src: url('../assets/fonts/TWKEverett-Regular-web.woff2') format('woff2'); }
+@font-face { font-family: 'TWK Everett'; font-weight: 400; font-style: italic; font-display: block; src: url('../assets/fonts/TWKEverett-RegularItalic-web.woff2') format('woff2'); }
+@font-face { font-family: 'TWK Everett'; font-weight: 500; font-style: normal; font-display: block; src: url('../assets/fonts/TWKEverett-Medium-web.woff2') format('woff2'); }
+@font-face { font-family: 'TWK Everett'; font-weight: 700; font-style: normal; font-display: block; src: url('../assets/fonts/TWKEverett-Bold-web.woff2') format('woff2'); }
+@font-face { font-family: 'TWK Everett'; font-weight: 700; font-style: italic; font-display: block; src: url('../assets/fonts/TWKEverett-BoldItalic-web.woff2') format('woff2'); }
